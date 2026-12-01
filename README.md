@@ -114,7 +114,7 @@ Open **http://localhost:5173**. `localhost` counts as a secure context, so the b
 | `npm run dev` | Development server (hot reload) |
 | `npm run build` | Type-check + production build into `dist/` |
 | `npm run preview` | Serve the production build |
-| `npm test` | Unit tests of the gesture engine and blow detector (17 tests) |
+| `npm test` | Unit tests of the gesture engine, hand rig, photo crop and blow detector (43 tests) |
 | `npm run fetch-model` | *Optional*: download the hand model into `public/models/` for fully offline use |
 
 `npm install` also copies the MediaPipe WASM runtime into `public/mediapipe/wasm` (postinstall script), so only the model file (~7.8 MB) is fetched from Google's MediaPipe storage at first use, unless you ran `npm run fetch-model`.
@@ -294,7 +294,7 @@ The game shows the credit under each image; see `public/assets/signs/ATTRIBUTION
 
 ## 8. Verification status
 
-* ✅ `npm test`: 24 tests pass. Every reference pose is recognised as its own sign and rejected by the other five templates; recognition still works with the hands 40 % smaller (camera distance); correction hints; hold time; wrong-sign rejection; the full six-sign sequence; tolerance of short tracking loss; blow vs. voice vs. claps.
+* ✅ `npm test`: 43 tests pass in 4 files. Every reference pose is recognised as its own sign and rejected by the other five templates; recognition still works with the hands 40 % smaller (camera distance); correction hints; hold time; wrong-sign rejection; the full six-sign sequence; tolerance of short tracking loss; blow vs. voice vs. claps.
 * ✅ Type-check and production build pass.
 * ✅ Anime-style graphics (cel shading + ink outlines on the meadow, trees, props, characters and hands; cel fireball; daytime sky and lake) checked with screenshots in first person, fireball, impact and the hand-off back to the video.
 * ✅ With the bundled clip: pauses at 14.7 s, the 3D part plays, the clip resumes at 30.0 s and ends at 41.15 s (before the last shot, which shows the web player's bar and cursor). The bottom of the frame is cropped (`crop` in the level config) to hide the player bar.
